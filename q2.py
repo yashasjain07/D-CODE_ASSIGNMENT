@@ -30,9 +30,7 @@ fuel_encoded = encoder.fit_transform(fuels)
 # Combine all features into one array
 X = np.hstack([mileage_scaled, price_scaled, fuel_encoded])
 
-# ---------------------------
 # Step 3: Build embedding model in tf.keras
-# ---------------------------
 model = tf.keras.Sequential([
     tf.keras.layers.Input(shape=(X.shape[1],)),
     tf.keras.layers.Dense(4, activation="relu"),   # compress to embedding
@@ -40,10 +38,7 @@ model = tf.keras.Sequential([
 ])
 
 embeddings = model(X)  # shape: (num_cars, 2)
-
-# ---------------------------
 # Step 4: Compute similarity (Euclidean distance)
-# ---------------------------
 chosen_embedding = embeddings[list(cars.keys()).index(chosen_car_id)]
 
 distances = []
